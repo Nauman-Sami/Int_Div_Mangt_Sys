@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>INTELLIGENCE DIVISION Material Management System - Delivery Challan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="challan">
+
+<!-- Background Logo Layer -->
+<div class="background-logo"></div>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-ring">
+            <img src="assets/nrt.png" alt="NRTC Logo" class="logo-image">
+        </div>
+        <div class="brand-text">
+            <h2>INTELLIGENCE DIVISION</h2>
+            <span>Material Management System</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="gatepass.html">Contract Section</a></li>
+        <li><a href="item.html">Inventory</a></li>
+        <li><a href="deliveryadvice.html" class="active">Delivery Challan</a></li>
+    </ul>
+
+    <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search Contract No., Product, Vehicle...">
+        <button type="button" onclick="searchData()">Search</button>
+    </div>
+</nav>
+
+<main class="page-wrapper">
+    <header class="page-header">
+        <h1>Delivery Challan</h1>
+        <p>Issue delivery challans based on contracts and inventory. Export Excel or download the challan PDF after completion.</p>
+    </header>
+
+    <section class="dashboard">
+        <div class="action-buttons">
+            <button onclick="openRecordForm('add')">Add Challan</button>
+            <button onclick="openRecordForm('edit')">Edit Challan</button>
+            <button class="admin-only" onclick="deleteRecord()">Delete Challan</button>
+            <button onclick="importData()">Import Excel</button>
+            <button onclick="exportCurrentPage()">Export Excel</button>
+            <button onclick="downloadPDF()">Download PDF</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Contract No.</th>
+                        <th>Contract Details</th>
+                        <th>Product</th>
+                        <th>ERP Advice</th>
+                        <th>Material Gate Pass</th>
+                        <th>Vehicle Make</th>
+                        <th>Vehicle Model</th>
+                        <th>Challan Date</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div id="recordModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-button" onclick="closeForm()">×</button>
+        <h2 id="modalTitle">Add Delivery Challan</h2>
+        <form id="recordForm" onsubmit="saveRecord(event)">
+            <div class="form-grid">
+                <label>
+                    Contract No.
+                    <select id="contractNo" class="contract-selector" onchange="onContractSelection()" required>
+                        <option value="">Select Contract</option>
+                    </select>
+                </label>
+                <label>
+                    Product
+                    <input type="text" id="product" placeholder="e.g. Mobile NVR 8 Channel" required>
+                </label>
+                <label>
+                    ERP Advice
+                    <input type="text" id="erpAdvice" required>
+                </label>
+                <label>
+                    Material Gate Pass
+                    <input type="text" id="materialGatePass" required>
+                </label>
+                <label>
+                    Vehicle Make
+                    <input type="text" id="vehicleMake" required>
+                </label>
+                <label>
+                    Vehicle Model
+                    <input type="text" id="vehicleModel" required>
+                </label>
+                <label class="full-span">
+                    Contract Details
+                    <textarea id="contractDetails" placeholder="Add a short summary for the challan." required></textarea>
+                </label>
+                <label>
+                    Challan Date
+                    <input type="date" id="challanDate" required>
+                </label>
+            </div>
+
+            <div class="contract-info" id="contractInfo">
+                <div><strong>Client:</strong> <span id="contractClient">-</span></div>
+                <div><strong>Project:</strong> <span id="contractProject">-</span></div>
+                <div><strong>Delivery Period:</strong> <span id="contractPeriod">-</span></div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="primary">Save Challan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>© Copyright <strong>Intelligence Division</strong>. All Rights Reserved<br>
+    Designed by Nauman Sami - 2026</p>
+</footer>
+    <script src="js/xlsx.full.min.js"></script>
+    <script src="assets/logo-data.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

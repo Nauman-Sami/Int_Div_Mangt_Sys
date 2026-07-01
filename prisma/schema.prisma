@@ -1,0 +1,81 @@
+// Intelligence Division - Material Management System
+// ---------------------------------------------------------------
+// SAME SCHEMA runs on SQLite (dev / single PC) and PostgreSQL (LAN server).
+// To deploy on the shared server PC with PostgreSQL, change ONLY:
+//   provider = "postgresql"
+//   DATABASE_URL="postgresql://user:pass@SERVER_IP:5432/intel_division"
+// then run:  npx prisma db push  &&  npm run seed
+//
+// NOTE: role is a String (not a Prisma enum) on purpose, so the exact same
+// schema works on SQLite which does not support enums.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  fullName     String?
+  role         String   @default("OPERATOR") // "ADMIN" or "OPERATOR"
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Contract {
+  id                Int      @id @default(autoincrement())
+  contractNo        String   @unique
+  client            String
+  department        String
+  projectName       String
+  numberOfContracts Int      @default(1)
+  contractDate      DateTime
+  deliveryDate      DateTime
+  totalQuantity     Int      @default(0)
+  totalValue        Float    @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  inventory Inventory[]
+  challans  Challan[]
+}
+
+model Inventory {
+  id            Int      @id @default(autoincrement())
+  erpNo         String
+  item          String
+  brand         String?
+  partNo        String?
+  nrtcStoreCode String?
+  quantity      Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Link to the parent contract. Client/department/project/dates are read
+  // from the related Contract (no duplicated data).
+  contractId Int
+  contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+}
+
+model Challan {
+  id              Int      @id @default(autoincrement())
+  contractDetails String
+  product         String
+  erpAdvice       String
+  materialGatePass String
+  vehicleMake     String
+  vehicleModel    String
+  challanDate     DateTime
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  contractId Int
+  contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+}

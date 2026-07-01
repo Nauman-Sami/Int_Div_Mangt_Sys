@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTELLIGENCE DIVISION Material Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+
+    <div class="background-logo"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-ring">
+                <img src="assets/nrt.png" alt="NRTC Logo" class="logo-image">
+            </div>
+            <div class="brand-text">
+                <h2>INTELLIGENCE DIVISION</h2>
+                <span>Material Management System</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="gatepass.html">Contract Section</a></li>
+            <li><a href="item.html">Inventory</a></li>
+            <li><a href="deliveryadvice.html">Delivery Challan</a></li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-content">
+        <section class="hero-compact">
+            <div class="hero-copy">
+                <h1>WELCOME TO INTELLIGENCE DIVISION</h1>
+                <p>State-of-the-art workflow for contracts, inventory, and delivery challans. Track progress, pending tasks, and synchronize all modules across the portal.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-status">
+            <div class="status-card">
+                <span class="status-label">Contracts</span>
+                <strong id="totalContracts">0</strong>
+            </div>
+            <div class="status-card">
+                <span class="status-label">Inventory Records</span>
+                <strong id="totalInventory">0</strong>
+            </div>
+            <div class="status-card">
+                <span class="status-label">Delivery Challans</span>
+                <strong id="totalChallans">0</strong>
+            </div>
+            <div class="status-card">
+                <span class="status-label">Pending Tasks</span>
+                <strong id="pendingTasks">0</strong>
+            </div>
+            <div class="status-card">
+                <span class="status-label">Overdue</span>
+                <strong id="overdueTasks">0</strong>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="chart-card chart-grid">
+                <div class="chart-panel">
+                    <div class="chart-header">
+                        <h2>Progress Overview</h2>
+                        <p>Completed, pending, and inventory progress across your current portal data.</p>
+                    </div>
+                    <canvas id="dashboardPieChart" width="520" height="360"></canvas>
+                    <div class="chart-legend">
+                        <span><strong class="legend-swatch completed"></strong> Completed</span>
+                        <span><strong class="legend-swatch pending"></strong> Pending</span>
+                        <span><strong class="legend-swatch inventory"></strong> Inventory</span>
+                    </div>
+                </div>
+                <div class="chart-panel chart-panel--graph">
+                    <div class="chart-header">
+                        <h2>Performance Trend</h2>
+                        <p>A quick view of contract, inventory and challan trends for dashboard visibility.</p>
+                    </div>
+                    <canvas id="dashboardLineChart" width="520" height="360"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© Copyright <strong>Intelligence Division</strong>. All Rights Reserved<br>
+        Designed by Nauman Sami - 2026</p>
+    </footer>
+
+    <script src="js/xlsx.full.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html> 

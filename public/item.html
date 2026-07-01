@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>INTELLIGENCE DIVISION Material Management System - Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="inventory">
+
+<!-- Background Logo Layer -->
+<div class="background-logo"></div>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-ring">
+            <img src="assets/nrt.png" alt="NRTC Logo" class="logo-image">
+        </div>
+        <div class="brand-text">
+            <h2>INTELLIGENCE DIVISION</h2>
+            <span>Material Management System</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="gatepass.html">Contract Section</a></li>
+        <li><a href="item.html" class="active">Inventory</a></li>
+        <li><a href="deliveryadvice.html">Delivery Challan</a></li>
+    </ul>
+
+    <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search Item, ERP No., Contract, Client...">
+        <button type="button" onclick="searchData()">Search</button>
+    </div>
+</nav>
+
+<main class="page-wrapper">
+    <header class="page-header">
+        <h1>Inventory Management</h1>
+        <p>Track inventory items against each contract. Issue stock to projects and keep contract reference in sync.</p>
+    </header>
+
+    <section class="dashboard">
+        <div class="action-buttons">
+            <button onclick="openRecordForm('add')">Add Inventory</button>
+            <button onclick="openRecordForm('edit')">Edit Inventory</button>
+            <button class="admin-only" onclick="deleteRecord()">Delete Inventory</button>
+            <button onclick="importData()">Import Excel</button>
+            <button onclick="exportCurrentPage()">Export Excel</button>
+            <button onclick="downloadPDF()">Download PDF</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>ERP No.</th>
+                        <th>Contract No.</th>
+                        <th>Client</th>
+                        <th>Department</th>
+                        <th>Project Name</th>
+                        <th>Item</th>
+                        <th>Brand</th>
+                        <th>Part No.</th>
+                        <th>NRTC Store Code</th>
+                        <th>Quantity</th>
+                        <th>Contract Date</th>
+                        <th>Delivery Date</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div id="recordModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-button" onclick="closeForm()">×</button>
+        <h2 id="modalTitle">Add Inventory</h2>
+        <form id="recordForm" onsubmit="saveRecord(event)">
+            <div class="form-grid">
+                <label>
+                    ERP No.
+                    <input type="text" id="erpNo" required>
+                </label>
+                <label>
+                    Contract No.
+                    <select id="contractNo" class="contract-selector" onchange="onContractSelection()" required>
+                        <option value="">Select Contract</option>
+                    </select>
+                </label>
+                <label>
+                    Item
+                    <input type="text" id="item" placeholder="e.g. Mobile NVR 8 Channel" required>
+                </label>
+                <label>
+                    Brand
+                    <input type="text" id="brand" placeholder="e.g. Hikvision">
+                </label>
+                <label>
+                    Part No.
+                    <input type="text" id="partNo" placeholder="Part Number">
+                </label>
+                <label>
+                    NRTC Store Code
+                    <input type="text" id="nrtcStoreCode" placeholder="NRTC Code">
+                </label>
+                <label>
+                    Quantity
+                    <input type="number" id="quantity" min="1" value="1" required>
+                </label>
+                <label>
+                    Contract Date
+                    <input type="date" id="contractDate" required>
+                </label>
+                <label>
+                    Delivery Date
+                    <input type="date" id="deliveryDate" required>
+                </label>
+            </div>
+
+            <div class="contract-info" id="contractInfo">
+                <div><strong>Client:</strong> <span id="contractClient">-</span></div>
+                <div><strong>Department:</strong> <span id="contractDepartment">-</span></div>
+                <div><strong>Project:</strong> <span id="contractProject">-</span></div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="primary">Save Inventory</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>© Copyright <strong>Intelligence Division</strong>. All Rights Reserved<br>
+    Designed by Nauman Sami - 2026</p>
+</footer>
+    <script src="js/xlsx.full.min.js"></script>
+    <script src="assets/logo-data.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

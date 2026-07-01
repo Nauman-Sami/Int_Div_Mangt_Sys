@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>INTELLIGENCE DIVISION Material Management System - Users</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="users">
+
+<div class="background-logo"></div>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-ring">
+            <img src="assets/nrt.png" alt="NRTC Logo" class="logo-image">
+        </div>
+        <div class="brand-text">
+            <h2>INTELLIGENCE DIVISION</h2>
+            <span>Material Management System</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="gatepass.html">Contract Section</a></li>
+        <li><a href="item.html">Inventory</a></li>
+        <li><a href="deliveryadvice.html">Delivery Challan</a></li>
+    </ul>
+
+    <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search username, name, role...">
+        <button type="button" onclick="searchData()">Search</button>
+    </div>
+</nav>
+
+<main class="page-wrapper">
+    <header class="page-header">
+        <h1>User Management</h1>
+        <p>Create and manage portal accounts. Admins have full access; Operators can view, add and edit records but cannot delete or manage users. To reset a user who forgot their password, edit them and set a new password.</p>
+    </header>
+
+    <section class="dashboard">
+        <div class="action-buttons">
+            <button onclick="openUserForm('add')">Add User</button>
+            <button onclick="openUserForm('edit')">Edit / Reset Password</button>
+            <button onclick="deleteUser()">Delete User</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div id="userModal" class="modal hidden">
+    <div class="modal-content" style="max-width:460px;">
+        <button class="close-button" onclick="closeUserForm()">×</button>
+        <h2 id="userModalTitle">Add User</h2>
+        <form id="userForm" onsubmit="saveUser(event)">
+            <div class="form-grid">
+                <label class="full-span">
+                    Username
+                    <input type="text" id="uUsername" autocomplete="off" required>
+                </label>
+                <label class="full-span">
+                    Full Name
+                    <input type="text" id="uFullName" placeholder="e.g. Capt. Ahmed">
+                </label>
+                <label class="full-span">
+                    Role
+                    <select id="uRole" required>
+                        <option value="OPERATOR">Operator (view / add / edit)</option>
+                        <option value="ADMIN">Admin (full access)</option>
+                    </select>
+                </label>
+                <label class="full-span" id="uPasswordLabel">Password
+                    <input type="password" id="uPassword" autocomplete="new-password" minlength="6">
+                </label>
+                <label class="full-span" id="uActiveRow" style="display:none;">
+                    <span><input type="checkbox" id="uActive"> Account active (uncheck to disable login)</span>
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="primary">Save User</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>© Copyright <strong>Intelligence Division</strong>. All Rights Reserved<br>
+    Designed by Nauman Sami - 2026</p>
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

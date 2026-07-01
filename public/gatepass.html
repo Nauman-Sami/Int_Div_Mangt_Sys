@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>INTELLIGENCE DIVISION Material Management System - Contract Section</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contracts">
+
+<!-- Background Logo Layer -->
+<div class="background-logo"></div>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-ring">
+            <img src="assets/nrt.png" alt="NRTC Logo" class="logo-image">
+        </div>
+        <div class="brand-text">
+            <h2>INTELLIGENCE DIVISION</h2>
+            <span>Material Management System</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="gatepass.html" class="active">Contract Section</a></li>
+        <li><a href="item.html">Inventory</a></li>
+        <li><a href="deliveryadvice.html">Delivery Challan</a></li>
+    </ul>
+
+    <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search Contract No., Client, Project Name...">
+        <button type="button" onclick="searchData()">Search</button>
+    </div>
+</nav>
+
+<main class="page-wrapper">
+    <header class="page-header">
+        <h1>Contract Section</h1>
+        <p>Manage contracts with synchronized inventory and delivery workflows. Add, edit, delete and keep all modules aligned.</p>
+    </header>
+
+    <section class="dashboard">
+        <div class="action-buttons">
+            <button onclick="openRecordForm('add')">Add Contract</button>
+            <button onclick="openRecordForm('edit')">Edit Contract</button>
+            <button class="admin-only" onclick="deleteRecord()">Delete Contract</button>
+            <button onclick="importData()">Import Excel</button>
+            <button onclick="exportCurrentPage()">Export Excel</button>
+            <button onclick="downloadPDF()">Download PDF</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Contract No.</th>
+                        <th>Client</th>
+                        <th>Department</th>
+                        <th>Project Name</th>
+                        <th>No. of Contracts</th>
+                        <th>Contract Date</th>
+                        <th>Delivery Date</th>
+                        <th>Delivery Period </th>
+                        <th>Total Quantity</th>
+                        <th>Total Value</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+                <div class="table-footer" style="margin-top:12px; display:flex; gap:18px; justify-content:flex-end;">
+                    <div><strong>Sum Total Quantity:</strong> <span id="sumTotalQuantity">0</span></div>
+                    <div><strong>Sum Total Value:</strong> <span id="sumTotalValue">0</span></div>
+                </div>
+    </section>
+</main>
+
+<div id="recordModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-button" onclick="closeForm()">×</button>
+        <h2 id="modalTitle">Add Contract</h2>
+        <form id="recordForm" onsubmit="saveRecord(event)">
+            <div class="form-grid">
+                <label>
+                    Contract No.
+                    <input type="text" id="contractNo" required>
+                </label>
+                <label>
+                    Client
+                    <div style="display: flex; gap: 8px;">
+                        <input list="clientList" id="clientName" placeholder="Type or select client" required style="flex: 1;">
+                        <button type="button" onclick="addNewClient()" title="Add new client">+</button>
+                    </div>
+                    <datalist id="clientList">
+                        <option value="Pakistan Army"></option>
+                        <option value="Pakistan Air Force"></option>
+                        <option value="Pakistan Navy"></option>
+                        <option value="Punjab Police"></option>
+                        <option value="Sindh Police"></option>
+                        <option value="KPK Police"></option>
+                        <option value="Balochistan Police"></option>
+                        <option value="Islamabad Police"></option>
+                        <option value="CTD Punjab"></option>
+                        <option value="CTD Balochistan"></option>
+                        <option value="CTD KPK"></option>
+                        <option value="CTD Sindh"></option>
+                    </datalist>
+                </label>
+                <label>
+                    Department
+                    <input type="text" id="department" placeholder="e.g. Procurement" required>
+                </label>
+                <label>
+                    Project Name
+                    <input type="text" id="projectName" placeholder="e.g. Mobile Surveillance Fleet" required>
+                </label>
+                <label>
+                    No. of Contracts
+                    <input type="number" id="numberOfContracts" min="1" value="1" required>
+                </label>
+                <label>
+                    Contract Date
+                    <input type="date" id="contractDate" required>
+                </label>
+                <label>
+                    Delivery Date
+                    <input type="date" id="deliveryDate" required>
+                </label>
+                <label>
+                    Total Quantity
+                    <input type="number" id="totalQuantity" min="1" required>
+                </label>
+                <label>
+                    Total Value
+                    <input type="number" id="totalValue" min="0" step="0.01" required>
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="primary">Save Contract</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>© Copyright <strong>Intelligence Division</strong>. All Rights Reserved<br>
+    Designed by Nauman Sami - 2026</p>
+</footer>
+    <script src="js/xlsx.full.min.js"></script>
+    <script src="assets/logo-data.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Intelligence Division Material Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 24, 70, 0.18);
+            padding: 36px 32px;
+            text-align: center;
+        }
+        .login-card img { width: 84px; height: 84px; object-fit: contain; margin-bottom: 12px; }
+        .login-card h1 { color: #0f3f74; font-size: 22px; margin: 0 0 4px; }
+        .login-card .sub { color: #64748b; font-size: 13px; margin-bottom: 24px; }
+        .login-card label { display: block; text-align: left; font-size: 13px; color: #334155; margin: 14px 0 6px; font-weight: 600; }
+        .login-card input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        .login-card input:focus { outline: none; border-color: #0f3f74; box-shadow: 0 0 0 3px rgba(15,63,116,0.12); }
+        .login-card button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: linear-gradient(90deg, #0f3f74, #11457c);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .login-card button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .login-error {
+            display: none;
+            margin-top: 16px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 10px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+        .login-foot { margin-top: 22px; font-size: 12px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class="background-logo"></div>
+    <div class="login-wrap">
+        <form class="login-card" id="loginForm">
+            <img src="assets/nrt.png" alt="NRTC Logo">
+            <h1>INTELLIGENCE DIVISION</h1>
+            <div class="sub">Material Management System</div>
+
+            <label for="username">User ID</label>
+            <input type="text" id="username" autocomplete="username" required autofocus>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+
+            <button type="submit" id="loginBtn">Sign In</button>
+            <div class="login-error" id="loginError"></div>
+
+            <div class="login-foot">© Intelligence Division — Authorized access only</div>
+        </form>
+    </div>
+
+    <script>
+        // If already logged in, skip straight to the dashboard.
+        fetch('/api/auth/me').then(r => { if (r.ok) location.href = 'index.html'; }).catch(() => {});
+
+        const form = document.getElementById('loginForm');
+        const errorBox = document.getElementById('loginError');
+        const btn = document.getElementById('loginBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorBox.style.display = 'none';
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value.trim(),
+                        password: document.getElementById('password').value,
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Login failed.');
+                location.href = 'index.html';
+            } catch (err) {
+                errorBox.textContent = err.message;
+                errorBox.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Sign In';
+            }
+        });
+    </script>
+</body>
+</html>
